@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Academic Labs Suite</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            blue: '#06b6d4',
+                            indigo: '#6366f1',
+                            amber: '#f59e0b',
+                            rose: '#f43f5e',
+                            dark: '#020617'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Cyberpunk Grid Background decoration */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to bottom, rgba(15, 23, 42, 0) 80%, rgba(2, 6, 23, 1)),
+                linear-gradient(to right, rgba(30, 41, 59, 0.15) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.15) 1px, transparent 1px);
+            background-size: 100% 100%, 3rem 3rem, 3rem 3rem;
+        }
+        /* Custom scrollbar for terminal emulation */
+        .terminal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 94, 0.3);
+            border-radius: 3px;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(244, 63, 94, 0.5);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-full flex flex-col relative z-0">
+    <!-- Grid Overlay -->
+    <div class="absolute inset-0 cyber-grid pointer-events-none z-[-1]"></div>
+
+    <!-- Main Navigation Header -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="bg-gradient-to-tr from-cyan-500 to-indigo-600 p-2.5 rounded-lg shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                    <svg class="w-6 h-6 text-slate-950 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"></path></svg>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent font-sans">
+                        CYBERSEC LABS
+                    </span>
+                    <p class="text-[10px] text-cyan-500 tracking-wider uppercase font-mono font-bold">Academic Portal</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-1 font-mono text-xs">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 rounded-md text-cyan-400 bg-cyan-950/40 border border-cyan-800/30 transition-all duration-200">
+                    [Dashboard]
+                </button>
+                <button onclick="switchTab('password')" id="nav-password" class="nav-btn px-3 py-2 rounded-md text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    [M1: Password]
+                </button>
+                <button onclick="switchTab('cryptography')" id="nav-cryptography" class="nav-btn px-3 py-2 rounded-md text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    [M2: Crypto]
+                </button>
+                <button onclick="switchTab('phishing')" id="nav-phishing" class="nav-btn px-3 py-2 rounded-md text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    [M3: PhishSim]
+                </button>
+                <button onclick="switchTab('scanner')" id="nav-scanner" class="nav-btn px-3 py-2 rounded-md text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    [M4: VulnScan]
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+        
+        <!-- ==================== TAB 0: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="space-y-8">
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 md:p-10 relative overflow-hidden backdrop-blur-md shadow-2xl">
+                <div class="absolute top-0 right-0 p-8 text-cyan-500/10 pointer-events-none hidden lg:block">
+                    <!-- Tech terminal decorative SVG -->
+                    <svg class="w-48 h-48" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="0.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <div class="inline-flex items-center space-x-2 bg-cyan-950/50 border border-cyan-800/40 text-cyan-400 px-3 py-1 rounded-full text-xs font-mono font-semibold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span>SYSTEM PORTFOLIO ACADEMIC HANDBOOK</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">
+                        Interactive <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-400 to-indigo-400">
+                            Cyber Security Sandbox
+                        </span>
+                    </h1>
+                    <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+                        This digital lab combines all four critical assignment options. Choose any module below to evaluate input parameters, simulate standard encryption handshakes, explore social-engineering indicators, or run emulated system boundary audits.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dynamic Labs Selection Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div onclick="switchTab('password')" class="border border-cyan-500/10 hover:border-cyan-400/50 bg-cyan-950/10 rounded-xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between group hover:shadow-2xl">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-widest text-slate-500">Module 1</span>
+                            <span class="bg-emerald-950/40 text-emerald-400 border border-emerald-800/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded">Deployable</span>
+                        </div>
+                        <h3 class="text-xl font-bold group-hover:text-white transition-colors">Password Strength Analyzer</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Runs dynamic regex policies against candidate password inputs. Computes Shannon entropy values and simulates attack timelines.</p>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-slate-900 text-slate-400 text-[10px] font-mono px-2 py-1 rounded">RegEx Parser</span>
+                            <span class="bg-slate-900 text-slate-400 text-[10px] font-mono px-2 py-1 rounded">Compliance Checks</span>
+                        </div>
+                        <span class="text-xs font-mono group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-semibold text-cyan-400">
+                            Launch Lab →
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div onclick="switchTab('cryptography')" class="border border-indigo-500/10 hover:border-indigo-400/50 bg-indigo-950/10 rounded-xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between group hover:shadow-2xl">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-widest text-slate-500">Module 2</span>
+                            <span class="bg-emerald-950/40 text-emerald-400 border border-emerald-800/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded">Deployable</span>
+                        </div>
+                        <h3 class="text-xl font-bold group-hover:text-white transition-colors">Encryption Laboratory</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Demos Symmetric block processing and mathematically executes Asymmetric RSA key logic using customizable prime constraints.</p>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-slate-900 text-slate-400 text-[10px] font-mono px-2 py-1 rounded">RSA Algebra</span>
+                            <span class="bg-slate-900 text-slate-400 text-[10px] font-mono px-2 py-1 rounded">Symmetric Blocks</span>
+                        </div>
+                        <span class="text-xs font-mono group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-semibold text-indigo-400">
+                            Launch Lab →
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div onclick="switchTab('phishing')" class="border border-amber-500/10 hover:border-amber-400/50 bg-amber-950/10 rounded-xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between group hover:shadow-2xl">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-widest text-slate-500">Module 3</span>
+                            <span class="bg-emerald-950/40 text-emerald-400 border border-emerald-800/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded">Deployable</span>
+                        </div>
+                        <h3 class="text-xl font-bold group-hover:text-white transition-colors">Phishing Email Simulator</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">An interactive client inbox sandbox. Analyzes message files for headers, redirects, spoofed domains, and social engineering indicators.</p>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-slate-900 text-slate-400 text-[10px] font-mono px-2 py-1 rounded">Header Audit</span>
+                            <span class="bg-slate-900 text-slate-400 text-[10px] font-mono px-2 py-1 rounded">Human Defenses</span>
+                        </div>
+                        <span class="text-xs font-mono group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-semibold text-amber-400">
+                            Launch Lab →
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div onclick="switchTab('scanner')" class="border border-rose-500/10 hover:border-rose-400/50 bg-rose-950/10 rounded-xl p-6 transition-all duration-300 cursor-pointer flex flex-col justify-between group hover:shadow-2xl">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-widest text-slate-500">Module 4</span>
+                            <span class="bg-emerald-950/40 text-emerald-400 border border-emerald-800/30 text-[10px] uppercase font-mono px-2 py-0.5 rounded">Deployable</span>
+                        </div>
+                        <h3 class="text-xl font-bold group-hover:text-white transition-colors">Port & Vulnerability Scanner</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Simulates standard socket network sweeps on remote boundaries. Emulates banner grabs and compiles audit reports matching CVE exposures.</p>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-slate-900 text-slate-400 text-[10px] font-mono px-2 py-1 rounded">Socket Checks</span>
+                            <span class="bg-slate-900 text-slate-400 text-[10px] font-mono px-2 py-1 rounded">CVE Diagnostics</span>
+                        </div>
+                        <span class="text-xs font-mono group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-semibold text-rose-400">
+                            Launch Lab →
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 1: PASSWORD ANALYZER ==================== -->
+        <section id="tab-password" class="hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <span class="text-cyan-400 font-mono">[M1]</span> Password Strength Analyzer
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Evaluating cryptographic parameters, design structures, and brute-force complexity thresholds.</p>
+                </div>
+                <div class="font-mono text-[11px] bg-slate-900 border border-slate-800 p-2 rounded text-slate-400">
+                    Assignment Component: Regex & Policy Audits
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Evaluation Input Control Panel -->
+                <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800 p-6 rounded-xl space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-mono text-slate-300 block">Evaluate Credential Strength</label>
+                        <div class="relative">
+                            <input
+                                id="password-input"
+                                type="password"
+                                oninput="runPasswordAudit()"
+                                placeholder="Input test credentials here..."
+                                class="w-full bg-slate-950/80 border border-slate-800 focus:border-cyan-500/50 rounded-lg px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none transition-all pr-12 font-mono"
+                            >
+                            <button
+                                type="button"
+                                onclick="togglePasswordVisibility()"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors"
+                            >
+                                <svg id="eye-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                <svg id="eye-closed-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a10.024 10.024 0 012.23-3.14m12 12l-3-3m3 3l3.375 3.375M9 9L5.625 5.625M12 9a3 3 0 102.22 5.083M12 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m0 0L12 12"></path></svg>
+                            </button>
+                        </div>
+                        
+                        <div class="flex justify-between items-center pt-2">
+                            <button
+                                onclick="triggerPasswordGenerator()"
+                                class="text-xs text-cyan-400 hover:text-cyan-300 transition-colors font-mono flex items-center gap-1.5"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 4.75"></path></svg>
+                                [Generate High-Entropy Password]
+                            </button>
+                            <button
+                                onclick="clearPasswordInput()"
+                                class="text-xs text-slate-500 hover:text-slate-400 transition-colors font-mono"
+                            >
+                                Clear Input
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rule Checks checklist -->
+                    <div class="space-y-3 bg-slate-950/40 p-4 rounded-lg border border-slate-800/40">
+                        <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider">Enterprise Policy Checklist</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div class="flex items-center gap-2">
+                                <div id="check-len" class="w-4.5 h-4.5 rounded-full border border-slate-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-3 h-3 text-slate-900 hidden check-mark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+                                </div>
+                                <span id="label-len" class="text-xs text-slate-500">At least 12 Characters</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div id="check-upper" class="w-4.5 h-4.5 rounded-full border border-slate-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-3 h-3 text-slate-900 hidden check-mark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+                                </div>
+                                <span id="label-upper" class="text-xs text-slate-500">Uppercase Letters (A-Z)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div id="check-lower" class="w-4.5 h-4.5 rounded-full border border-slate-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-3 h-3 text-slate-900 hidden check-mark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+                                </div>
+                                <span id="label-lower" class="text-xs text-slate-500">Lowercase Letters (a-z)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div id="check-digit" class="w-4.5 h-4.5 rounded-full border border-slate-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-3 h-3 text-slate-900 hidden check-mark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+                                </div>
+                                <span id="label-digit" class="text-xs text-slate-500">Contains Digits (0-9)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div id="check-symbol" class="w-4.5 h-4.5 rounded-full border border-slate-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-3 h-3 text-slate-900 hidden check-mark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+                                </div>
+                                <span id="label-symbol" class="text-xs text-slate-500">Special Character (!@#$...)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Diagnostic Side Panel -->
+                <div class="lg:col-span-5 bg-slate-900/60 border border-slate-800 p-6 rounded-xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h3 class="font-mono text-sm uppercase text-cyan-400">Diagnostic Calculations</h3>
+                        
+                        <!-- Visual Progress Metric -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-mono">
+                                <span class="text-slate-400">Evaluated Safety Score</span>
+                                <span id="pw-score-percent" class="text-slate-300">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden p-0.5 border border-slate-800">
+                                <div id="pw-progress-bar" class="h-full rounded-full bg-slate-800 transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Audit -->
+                        <div class="divide-y divide-slate-800">
+                            <div class="py-2.5 flex justify-between text-xs">
+                                <span class="text-slate-400 font-mono">Risk Profile:</span>
+                                <span id="pw-verdict" class="font-mono font-bold text-slate-500">AWAITING STRING</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between text-xs">
+                                <span class="text-slate-400 font-mono">Total Length:</span>
+                                <span id="pw-length" class="font-mono font-bold text-slate-100">0 characters</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between text-xs">
+                                <span class="text-slate-400 font-mono">Entropy Value (H):</span>
+                                <span id="pw-entropy" class="font-mono font-bold text-cyan-400">0 bits</span>
+                            </div>
+                            <div class="py-2.5 flex justify-between text-xs">
+                                <span class="text-slate-400 font-mono">Est. Brute-Force Time:</span>
+                                <span id="pw-brutetime" class="font-mono font-bold text-slate-100">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/60 border border-slate-800 p-4 rounded text-xs text-slate-400 space-y-2 font-mono">
+                        <p class="text-slate-300 font-semibold">🎓 Theoretical Insight:</p>
+                        <p>Password security is computed using cryptographic entropy rules: $E = L \times \log_2(R)$ where $L$ is string length and $R$ is candidate pool size. Lengthening strings compounds entropy geometrically, proving far superior to basic substitutions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: ENCRYPTION LAB ==================== -->
+        <section id="tab-cryptography" class="hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <span class="text-indigo-400 font-mono">[M2]</span> Cryptography & Algorithms Laboratory
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Simulating symmetric AES algorithms and executing mathematical public/private asymmetric keys.</p>
+                </div>
+                <div class="font-mono text-[11px] bg-slate-900 border border-slate-800 p-2 rounded text-slate-400">
+                    Assignment Component: Encryption & Algorithms
+                </div>
+            </div>
+
+            <!-- Laboratory Controls Subheader Toggle -->
+            <div class="flex border-b border-slate-800 font-mono text-xs">
+                <button
+                    onclick="toggleCryptoMode('aes')"
+                    id="crypto-btn-aes"
+                    class="px-4 py-2 border-b-2 font-bold text-indigo-400 border-indigo-400 bg-slate-900/40 transition-colors"
+                >
+                    [SYMMETRIC: Block AES-256 Simulation]
+                </button>
+                <button
+                    onclick="toggleCryptoMode('rsa')"
+                    id="crypto-btn-rsa"
+                    class="px-4 py-2 border-b-2 font-bold border-transparent text-slate-500 hover:text-slate-300 transition-colors"
+                >
+                    [ASYMMETRIC: Modulo RSA Mathematical Emulator]
+                </button>
+            </div>
+
+            <!-- CRYPTO SUBSECTION: AES (Symmetric) -->
+            <div id="crypto-aes-panel" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-xl space-y-6">
+                    <h3 class="font-mono text-sm text-indigo-400 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        Symmetric Block Encryption Engine
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-xs font-mono text-slate-400 block mb-1">Plaintext Message Payload</label>
+                            <textarea
+                                id="aes-plaintext"
+                                class="w-full bg-slate-950/80 border border-slate-800 focus:border-indigo-500/50 rounded-lg p-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none transition-all font-mono h-24"
+                            >Confidential Enterprise Project Parameters Payload</textarea>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-mono text-slate-400 block mb-1">Shared Cryptographic Secret Key</label>
+                            <input
+                                id="aes-key"
+                                type="text"
+                                value="X84-SecurityMasterKey"
+                                class="w-full bg-slate-950/80 border border-slate-800 focus:border-indigo-500/50 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono focus:outline-none transition-all"
+                            >
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button
+                                onclick="runAesEncryption()"
+                                class="flex-grow bg-indigo-950/60 border border-indigo-800/40 hover:bg-indigo-900/40 text-indigo-400 font-semibold font-mono text-xs py-2.5 rounded-lg transition-all"
+                            >
+                                Encrypt Payload
+                            </button>
+                            <button
+                                onclick="runAesDecryption()"
+                                class="flex-grow bg-slate-950/60 border border-slate-800 hover:border-slate-700 text-slate-400 font-semibold font-mono text-xs py-2.5 rounded-lg transition-all"
+                            >
+                                Decrypt Cipher
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h3 class="font-mono text-sm text-indigo-400">Mathematical Output Analysis</h3>
+                        
+                        <div class="space-y-3">
+                            <div class="p-3.5 bg-slate-950/80 border border-slate-850 rounded-lg">
+                                <span class="text-[10px] font-mono text-indigo-500 block">ENCRYPTED CIPHERTEXT (HEX REPRESENTATION)</span>
+                                <p id="aes-cipher-output" class="font-mono text-xs text-slate-300 break-all mt-1">Awaiting key matrices execution...</p>
+                            </div>
+
+                            <div class="p-3.5 bg-slate-950/80 border border-slate-850 rounded-lg">
+                                <span class="text-[10px] font-mono text-emerald-500 block">DECRYPTED PLAIN-TEXT VERIFIED VERDICT</span>
+                                <p id="aes-decrypt-output" class="font-mono text-xs text-slate-300 break-all mt-1">Awaiting key matching operations...</p>
+                            </div>
+                        </div>
+
+                        <!-- Procedural Steps Block -->
+                        <div class="p-4 bg-slate-950/40 border border-slate-850 rounded-lg space-y-1.5 hidden" id="aes-steps-box">
+                            <span class="text-[10px] font-mono text-slate-400 block uppercase">Internal Block Transforms Emulated:</span>
+                            <div class="flex items-start gap-2 text-[11px] font-mono text-slate-400">
+                                <span class="text-indigo-400 font-bold">1:</span> <span>Key expansion initiated from shared ASCII string configurations.</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-[11px] font-mono text-slate-400">
+                                <span class="text-indigo-400 font-bold">2:</span> <span>AddRoundKey: Bytes processed against expanded keys using matrices.</span>
+                            </div>
+                            <div class="flex items-start gap-2 text-[11px] font-mono text-slate-400">
+                                <span class="text-indigo-400 font-bold">3:</span> <span>SubBytes & ShiftRows: Executed substitution mapping to achieve diffusion.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/60 border border-slate-800 p-3 rounded text-xs text-slate-400 space-y-1 font-mono">
+                        <p class="text-slate-300 font-semibold">🔒 Symmetric Advantages:</p>
+                        <p>Symmetric algorithms require minimal CPU overhead, making them ideal for bulky local storage file streams. Handshake processes must securely distribute keys using asymmetric options like RSA.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CRYPTO SUBSECTION: RSA (Asymmetric) -->
+            <div id="crypto-rsa-panel" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-xl space-y-6">
+                    <h3 class="font-mono text-sm text-indigo-400 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        Prime Factor Asymmetric Simulator
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- Prime math context boxes -->
+                        <div class="grid grid-cols-2 gap-4 bg-slate-950/40 p-4 rounded-lg border border-slate-800/40 font-mono text-[11px]">
+                          <div>
+                            <span class="text-slate-500 block">Primes Selected:</span>
+                            <p class="text-indigo-400 font-bold">$p = 61$, $q = 53$</p>
+                          </div>
+                          <div>
+                            <span class="text-slate-500 block">Modulus ($n = p \times q$):</span>
+                            <p class="text-indigo-400 font-bold">$n = 3233$</p>
+                          </div>
+                          <div>
+                            <span class="text-slate-500 block">Public Exponent ($e$):</span>
+                            <p class="text-indigo-400 font-bold">$e = 17$</p>
+                          </div>
+                          <div>
+                            <span class="text-slate-500 block">Private Exponent ($d$):</span>
+                            <p class="text-indigo-400 font-bold">$d = 2753$</p>
+                          </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-mono text-slate-400 block mb-1">Numeric Secret Message ($m &lt; 3233$)</label>
+                            <input
+                                id="rsa-message"
+                                type="number"
+                                value="85"
+                                class="w-full bg-slate-950/80 border border-slate-800 focus:border-indigo-500/50 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono focus:outline-none transition-all"
+                            >
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button
+                                onclick="runRsaEncryption()"
+                                class="flex-grow bg-indigo-950/60 border border-indigo-800/40 hover:bg-indigo-900/40 text-indigo-400 font-semibold font-mono text-xs py-2.5 rounded-lg transition-all"
+                            >
+                                Encrypt: $c = m^e \pmod n$
+                            </button>
+                            <button
+                                onclick="runRsaDecryption()"
+                                class="flex-grow bg-slate-950/60 border border-slate-800 hover:border-slate-700 text-slate-400 font-semibold font-mono text-xs py-2.5 rounded-lg transition-all"
+                            >
+                                Decrypt: $m = c^d \pmod n$
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h3 class="font-mono text-sm text-indigo-400">Modular Exponentiation Results</h3>
+
+                        <div class="space-y-3">
+                            <div class="p-3.5 bg-slate-950/80 border border-slate-850 rounded-lg">
+                                <span class="text-[10px] font-mono text-indigo-500 block">ENCRYPTED INTEGER CIPHER ($c$)</span>
+                                <p id="rsa-cipher-output" class="font-mono text-2xl font-extrabold text-slate-300 mt-1">-</p>
+                            </div>
+
+                            <div class="p-3.5 bg-slate-950/80 border border-slate-850 rounded-lg">
+                                <span class="text-[10px] font-mono text-emerald-500 block">RECOVERED ORIGINAL MESSAGE ($m$)</span>
+                                <p id="rsa-decrypt-output" class="font-mono text-2xl font-extrabold text-slate-300 mt-1">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/60 border border-slate-800 p-3 rounded text-xs text-slate-400 space-y-1 font-mono">
+                        <p class="text-slate-300 font-semibold">🔒 Mathematical Difficulty:</p>
+                        <p>Asymmetric architecture works by exploiting modular prime arithmetic. Because factoring large integers is computationally slow, private parameters remain fully uncrackable even if the public elements ($e, n$) are visible.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: PHISHING SIMULATOR ==================== -->
+        <section id="tab-phishing" class="hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <span class="text-amber-400 font-mono">[M3]</span> Phishing Awareness Simulator
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Reviewing message parameters, domains, SSL, and urgency threats in a simulated inbox sandbox.</p>
+                </div>
+                <div class="font-mono text-[11px] bg-slate-900 border border-slate-800 p-2 rounded text-slate-400">
+                    Assignment Component: Human Security Awareness
+                </div>
+            </div>
+
+            <!-- ACTIVE EXERCISE VIEW -->
+            <div id="phish-active-view" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Inbox Client Display -->
+                <div class="lg:col-span-8 bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden flex flex-col h-[520px]">
+                    
+                    <!-- Client Mock Header -->
+                    <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between font-mono text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                        </div>
+                        <span id="phish-inbox-title" class="text-slate-400 font-semibold">SECURE SANDBOX MAIL REPOSITORY</span>
+                        <span class="bg-amber-950/40 text-amber-400 border border-amber-800/30 px-2 py-0.5 rounded text-[10px]">DIAGNOSING</span>
+                    </div>
+
+                    <!-- Email Metadata Headers -->
+                    <div class="p-4 bg-slate-950/40 border-b border-slate-800 space-y-2 text-xs font-mono">
+                        <div class="flex"><span class="text-slate-500 w-16 shrink-0">From:</span><span id="mail-from" class="text-amber-400 font-bold break-all"></span></div>
+                        <div class="flex"><span class="text-slate-500 w-16 shrink-0">To:</span><span id="mail-to" class="text-slate-300 break-all"></span></div>
+                        <div class="flex"><span class="text-slate-500 w-16 shrink-0">Subject:</span><span id="mail-subject" class="text-slate-100 font-extrabold break-all"></span></div>
+                        <div class="flex"><span class="text-slate-500 w-16 shrink-0">Date:</span><span id="mail-date" class="text-slate-400"></span></div>
+                    </div>
+
+                    <!-- Email Body Text -->
+                    <div class="p-6 overflow-y-auto flex-1 font-mono text-xs text-slate-300 bg-slate-950/10 space-y-4">
+                        <p id="mail-body" class="whitespace-pre-line leading-relaxed"></p>
+                    </div>
+
+                    <!-- Active Decision Controls -->
+                    <div class="bg-slate-950 p-4 border-t border-slate-800 flex flex-col sm:flex-row gap-3 justify-between items-center">
+                        <span class="text-xs font-mono text-slate-400">Select Audit Assessment:</span>
+                        <div class="flex gap-4 w-full sm:w-auto font-mono">
+                            <button
+                                onclick="submitPhishDecision(true)"
+                                class="flex-grow sm:flex-none bg-rose-950/60 border border-rose-800/40 hover:bg-rose-900/40 text-rose-400 font-semibold text-xs px-6 py-2.5 rounded-lg transition-all"
+                            >
+                                [FLAG AS PHISHING]
+                            </button>
+                            <button
+                                onclick="submitPhishDecision(false)"
+                                class="flex-grow sm:flex-none bg-emerald-950/60 border border-emerald-800/40 hover:bg-emerald-900/40 text-emerald-400 font-semibold text-xs px-6 py-2.5 rounded-lg transition-all"
+                            >
+                                [MARK AS LEGITIMATE]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guidance Information Block -->
+                <div class="lg:col-span-4 bg-slate-900/60 border border-slate-800 p-6 rounded-xl flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <h3 class="font-mono text-sm text-amber-400 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            Social Engineering Vectors
+                        </h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Phishing targets the human element of security. Look carefully at address headers, typos, look-alike domain links, and indicators of urgency before submitting your assessment.
+                        </p>
+
+                        <div class="bg-slate-950/40 border border-slate-800/60 p-4 rounded-lg space-y-3 font-mono text-xs text-slate-400">
+                            <p class="text-slate-300 font-semibold uppercase text-[10px] tracking-wider">Common Red Flags:</p>
+                            <ul class="space-y-1.5 list-disc pl-4 text-slate-400">
+                                <li>Urgency: "Immediate action required"</li>
+                                <li>Subtle typos: "paypa1" or "docus1gn"</li>
+                                <li>Rogue links: non-HTTPS links or unrecognized top-level domains (.net, .online)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/60 border border-slate-800 p-3 rounded text-xs text-slate-400 space-y-1 font-mono">
+                        <p class="text-slate-300 font-semibold">📚 Psychological Triggers:</p>
+                        <p>Threat actors often rely on manufactured urgency, authoritative mimicry, or fear of negative outcomes to bypass logical scrutiny.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCORECARD REVIEW SCREEN -->
+            <div id="phish-scorecard-view" class="hidden bg-slate-900/60 border border-slate-800 rounded-2xl p-6 max-w-3xl mx-auto space-y-8 text-center animate-fadeIn">
+                <div class="inline-flex bg-amber-950/40 border border-amber-800/40 text-amber-400 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider">
+                    Exercises Complete
+                </div>
+                <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400 font-sans">
+                    Email Security Diagnostic Report
+                </h3>
+
+                <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto font-mono">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <span class="text-[10px] text-slate-500 block uppercase">Verdicts Correct</span>
+                        <span id="phish-correct-count" class="text-3xl font-extrabold text-slate-100">0 / 5</span>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <span class="text-[10px] text-slate-500 block uppercase">Accuracy Rating</span>
+                        <span id="phish-accuracy-percent" class="text-3xl font-extrabold text-slate-100">0%</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-left">
+                    <h4 class="text-sm font-mono text-slate-300 border-b border-slate-800 pb-2">Analysis Breakdown</h4>
+                    <div id="phish-breakdown-container" class="space-y-4 max-h-80 overflow-y-auto pr-2">
+                        <!-- Dynamic items will be appended here -->
+                    </div>
+                </div>
+
+                <button
+                    onclick="resetPhishExercise()"
+                    class="w-full sm:w-auto bg-amber-950/60 border border-amber-800/40 hover:bg-amber-900/40 text-amber-400 font-semibold font-mono text-xs px-8 py-3 rounded-lg transition-all"
+                >
+                    Restart Email Security Exercise
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: SYSTEM PORT SCANNER ==================== -->
+        <section id="tab-scanner" class="hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <h2 class="text-2xl font-bold flex items-center gap-2">
+                        <span class="text-rose-400 font-mono">[M4]</span> Simple Vulnerability Port Scanner
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Scanning systems for common open gateways, extracting banners, and mapping vulnerabilities.</p>
+                </div>
+                <div class="font-mono text-[11px] bg-slate-900 border border-slate-800 p-2 rounded text-slate-400">
+                    Assignment Component: Network Vulnerability Scanning
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Scanner Input controls -->
+                <div class="lg:col-span-4 bg-slate-900/60 border border-slate-800 p-6 rounded-xl space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <h3 class="font-mono text-sm text-rose-400 flex items-center gap-2">
+                            <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                            Network Parameters
+                        </h3>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-xs font-mono text-slate-400 block mb-1">Target Host IP Range / Hostname</label>
+                                <input
+                                    id="scan-target"
+                                    type="text"
+                                    value="192.168.1.105"
+                                    class="w-full bg-slate-950/80 border border-slate-800 focus:border-rose-500/50 rounded-lg px-3 py-2 text-sm text-slate-100 font-mono focus:outline-none transition-all"
+                                >
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-mono text-slate-400 block mb-1">Scan Profile</label>
+                                <select
+                                    id="scan-profile"
+                                    class="w-full bg-slate-950/80 border border-slate-800 focus:border-rose-500/50 rounded-lg px-3 py-2 text-sm text-slate-400 font-mono focus:outline-none transition-all"
+                                >
+                                    <option value="quick">Standard Connection Sweep (5 Ports)</option>
+                                    <option value="full">Comprehensive System Audit</option>
+                                    <option value="vuln">Vulnerability Script Audit</option>
+                                </select>
+                            </div>
+
+                            <button
+                                id="scan-trigger-btn"
+                                onclick="executeNetworkScan()"
+                                class="w-full bg-rose-950/60 border border-rose-800/40 hover:bg-rose-900/40 text-rose-400 font-semibold font-mono text-xs py-3 rounded-lg transition-all"
+                            >
+                                Execute Security Scan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/60 border border-slate-800 p-3.5 rounded text-xs text-slate-400 space-y-1 font-mono">
+                        <p class="text-slate-300 font-semibold">🔎 Socket Verification:</p>
+                        <p>Scanning operates by attempting socket-level handshakes. Standard TCP connections establish whether ports are actively listening or filtering traffic.</p>
+                    </div>
+                </div>
+
+                <!-- Active Terminal Shell Screen -->
+                <div class="lg:col-span-8 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden flex flex-col h-[480px]">
+                    <div class="bg-slate-900/40 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between font-mono text-xs text-slate-400">
+                        <span class="flex items-center gap-1.5">
+                            <span id="scan-pulse-dot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+                            ACTIVE SOCKET AUDITING TERMINAL
+                        </span>
+                        <span id="scan-percent" class="font-mono text-slate-500">0%</span>
+                    </div>
+
+                    <div id="terminal-screen" class="flex-grow overflow-y-auto p-4 font-mono text-xs text-rose-400 space-y-2 bg-slate-950/90 leading-relaxed terminal-scroll">
+                        <p class="text-slate-600 italic">Console initialized. Awaiting user input parameters...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Vulnerability Report -->
+            <div id="scan-report-container" class="hidden bg-slate-900/60 border border-slate-800 rounded-xl p-6 space-y-6 animate-fadeIn">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <h4 class="font-bold text-lg text-slate-100 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 12h3m-3-3h3m-9 3h3m-3-3h3m2-6h3M3 12h18M3 6h18"></path></svg>
+                            Vulnerability Assessment Report
+                        </h4>
+                        <p class="text-xs text-slate-400 font-mono">Compiled on <span id="report-timestamp"></span></p>
+                    </div>
+                    <div class="bg-rose-950/50 border border-rose-800/40 text-rose-400 px-3 py-1 rounded text-xs font-mono font-bold uppercase">
+                        System Security Rating: Vulnerable (C-)
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Ports list -->
+                    <div class="space-y-3">
+                        <h5 class="font-mono text-xs uppercase text-slate-400 tracking-wider">Identified Open Boundary Gateways</h5>
+                        <div id="open-ports-report-list" class="divide-y divide-slate-800/60">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Vulnerabilities & Actions -->
+                    <div class="space-y-3">
+                        <h5 class="font-mono text-xs uppercase text-slate-400 tracking-wider">Threat Mitigation Guidelines</h5>
+                        <div id="threat-mitigation-list" class="space-y-3">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="border-t border-slate-900 bg-slate-950/80 text-slate-600 py-6 text-center text-xs font-mono relative z-10">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>Comprehensive Academic Cybersecurity Suite • Mapped Course Projects</p>
+            <div class="flex justify-center space-x-4 text-cyan-500/50 text-[10px] font-bold">
+                <span>PORTFOLIO PLATFORM</span>
+                <span>•</span>
+                <span>SINGLE-FILE IMPLEMENTATION</span>
+                <span>•</span>
+                <span>COMPILES NATIIVELY</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CORE INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // === Tab Navigation Controller ===
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('main > section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // Show target tab
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Reset navigation indicators
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn px-3 py-2 rounded-md text-slate-400 hover:text-slate-200 transition-all duration-200';
+            });
+            // Select active
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = 'nav-btn px-3 py-2 rounded-md text-cyan-400 bg-cyan-950/40 border border-cyan-800/30 transition-all duration-200';
+            }
+        }
+
+        // ==================== MODULE 1: PASSWORD ANALYZER LOGIC ====================
+        let isPasswordVisible = false;
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('password-input');
+            const openIcon = document.getElementById('eye-open-icon');
+            const closedIcon = document.getElementById('eye-closed-icon');
+            isPasswordVisible = !isPasswordVisible;
+            
+            if (isPasswordVisible) {
+                input.type = 'text';
+                openIcon.classList.add('hidden');
+                closedIcon.classList.remove('hidden');
+            } else {
+                input.type = 'password';
+                openIcon.classList.remove('hidden');
+                closedIcon.classList.add('hidden');
+            }
+        }
+
+        function clearPasswordInput() {
+            const input = document.getElementById('password-input');
+            input.value = '';
+            runPasswordAudit();
+        }
+
+        function triggerPasswordGenerator() {
+            const uppers = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowers = 'abcdefghijklmnopqrstuvwxyz';
+            const digits = '0123456789';
+            const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            const all = uppers + lowers + digits + symbols;
+            
+            let generated = '';
+            generated += uppers[Math.floor(Math.random() * uppers.length)];
+            generated += lowers[Math.floor(Math.random() * lowers.length)];
+            generated += digits[Math.floor(Math.random() * digits.length)];
+            generated += symbols[Math.floor(Math.random() * symbols.length)];
+            
+            for (let i = 4; i < 16; i++) {
+                generated += all[Math.floor(Math.random() * all.length)];
+            }
+            
+            // Shuffle
+            generated = generated.split('').sort(() => 0.5 - Math.random()).join('');
+            
+            const input = document.getElementById('password-input');
+            input.value = generated;
+            runPasswordAudit();
+        }
+
+        function runPasswordAudit() {
+            const val = document.getElementById('password-input').value;
+            
+            // Criteria Evaluators
+            const checks = {
+                len: val.length >= 12,
+                upper: /[A-Z]/.test(val),
+                lower: /[a-z]/.test(val),
+                digit: /\d/.test(val),
+                symbol: /[^A-Za-z0-9]/.test(val)
+            };
+
+            // Update DOM Checkboxes
+            Object.keys(checks).forEach(key => {
+                const element = document.getElementById(`check-${key}`);
+                const label = document.getElementById(`label-${key}`);
+                const mark = element.querySelector('.check-mark');
+
+                if (checks[key]) {
+                    element.className = "w-4.5 h-4.5 rounded-full bg-emerald-500 border border-emerald-400 flex items-center justify-center shrink-0";
+                    label.className = "text-xs text-slate-300 font-bold";
+                    mark.classList.remove('hidden');
+                } else {
+                    element.className = "w-4.5 h-4.5 rounded-full border border-slate-700 flex items-center justify-center shrink-0";
+                    label.className = "text-xs text-slate-500";
+                    mark.classList.add('hidden');
+                }
+            });
+
+            // Score Calculation
+            const passedCount = Object.values(checks).filter(Boolean).length;
+            const scorePercent = Math.round((passedCount / 5) * 100);
+            
+            document.getElementById('pw-score-percent').innerText = `${scorePercent}%`;
+            
+            // Progress Bar Color Mapping
+            const progressBar = document.getElementById('pw-progress-bar');
+            progressBar.style.width = `${scorePercent}%`;
+            
+            if (passedCount <= 1) {
+                progressBar.className = "h-full rounded-full bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.4)]";
+            } else if (passedCount <= 3) {
+                progressBar.className = "h-full rounded-full bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.4)]";
+            } else if (passedCount === 4) {
+                progressBar.className = "h-full rounded-full bg-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.4)]";
+            } else {
+                progressBar.className = "h-full rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.4)]";
+            }
+
+            // Entropy Assessment (Shannon Model)
+            let poolSize = 0;
+            if (checks.lower) poolSize += 26;
+            if (checks.upper) poolSize += 26;
+            if (checks.digit) poolSize += 10;
+            if (checks.symbol) poolSize += 33;
+
+            const entropy = val.length ? Math.round(val.length * Math.log2(poolSize || 1)) : 0;
+            document.getElementById('pw-length').innerText = `${val.length} characters`;
+            document.getElementById('pw-entropy').innerText = `${entropy} bits`;
+
+            // Verdict and Brute force maps
+            let verdict = 'AWAITING INPUT';
+            let bruteTime = 'N/A';
+
+            if (val.length > 0) {
+                if (entropy < 35) {
+                    verdict = 'CRITICAL WEAKNESS';
+                    bruteTime = '< 5 Seconds';
+                    document.getElementById('pw-verdict').className = "font-mono font-bold text-rose-500";
+                } else if (entropy < 55) {
+                    verdict = 'VULNERABLE (MID-GRADE)';
+                    bruteTime = '5 Hours - 3 Days';
+                    document.getElementById('pw-verdict').className = "font-mono font-bold text-amber-500";
+                } else if (entropy < 75) {
+                    verdict = 'SECURE COMPLIANT';
+                    bruteTime = '10 - 250 Years';
+                    document.getElementById('pw-verdict').className = "font-mono font-bold text-indigo-500";
+                } else {
+                    verdict = 'HIGH-ENTROPY / MILITARY';
+                    bruteTime = 'Trillions of Years';
+                    document.getElementById('pw-verdict').className = "font-mono font-bold text-emerald-400";
+                }
+            } else {
+                document.getElementById('pw-verdict').className = "font-mono font-bold text-slate-500";
+            }
+
+            document.getElementById('pw-verdict').innerText = verdict;
+            document.getElementById('pw-brutetime').innerText = bruteTime;
+        }
+
+        // ==================== MODULE 2: ENCRYPTION LOGIC ====================
+        let activeCryptoMode = 'aes';
+
+        function toggleCryptoMode(mode) {
+            activeCryptoMode = mode;
+            if (mode === 'aes') {
+                document.getElementById('crypto-aes-panel').classList.remove('hidden');
+                document.getElementById('crypto-rsa-panel').classList.add('hidden');
+                document.getElementById('crypto-btn-aes').className = 'px-4 py-2 border-b-2 font-bold text-indigo-400 border-indigo-400 bg-slate-900/40 transition-colors';
+                document.getElementById('crypto-btn-rsa').className = 'px-4 py-2 border-b-2 font-bold border-transparent text-slate-500 hover:text-slate-300 transition-colors';
+            } else {
+                document.getElementById('crypto-aes-panel').classList.add('hidden');
+                document.getElementById('crypto-rsa-panel').classList.remove('hidden');
+                document.getElementById('crypto-btn-aes').className = 'px-4 py-2 border-b-2 font-bold border-transparent text-slate-500 hover:text-slate-300 transition-colors';
+                document.getElementById('crypto-btn-rsa').className = 'px-4 py-2 border-b-2 font-bold text-indigo-400 border-indigo-400 bg-slate-900/40 transition-colors';
+            }
+        }
+
+        // AES Block processing emulator
+        function runAesEncryption() {
+            const txt = document.getElementById('aes-plaintext').value;
+            const key = document.getElementById('aes-key').value;
+            
+            if (!txt || !key) return;
+
+            // Compute ASCII Key sum
+            const keySum = key.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+            
+            // Translate plain strings using modular shift maps to produce block cipher hex
+            const ciphertext = txt.split('').map((char, idx) => {
+                const code = char.charCodeAt(0);
+                const shift = (code + keySum + idx) % 256;
+                return shift.toString(16).padStart(2, '0');
+            }).join('');
+
+            document.getElementById('aes-cipher-output').innerText = ciphertext;
+            document.getElementById('aes-steps-box').classList.remove('hidden');
+        }
+
+        function runAesDecryption() {
+            const cipher = document.getElementById('aes-cipher-output').innerText;
+            const key = document.getElementById('aes-key').value;
+
+            if (!cipher || cipher.startsWith('Awaiting') || !key) return;
+
+            try {
+                const keySum = key.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                const hexBlocks = cipher.match(/.{1,2}/g) || [];
+                
+                const plaintext = hexBlocks.map((hex, idx) => {
+                    const code = parseInt(hex, 16);
+                    let unshifted = (code - keySum - idx) % 256;
+                    while (unshifted < 0) unshifted += 256;
+                    return String.fromCharCode(unshifted);
+                }).join('');
+
+                document.getElementById('aes-decrypt-output').innerText = plaintext;
+            } catch (err) {
+                document.getElementById('aes-decrypt-output').innerText = "ERROR: Bad hex structure block misalignment.";
+            }
+        }
+
+        // RSA modular math helper
+        function rsaModularPower(base, exponent, modulus) {
+            if (modulus === 1) return 0;
+            let result = 1;
+            base = base % modulus;
+            while (exponent > 0) {
+                if (exponent % 2 === 1) result = (result * base) % modulus;
+                exponent = Math.floor(exponent / 2);
+                base = (base * base) % modulus;
+            }
+            return result;
+        }
+
+        function runRsaEncryption() {
+            const mVal = parseInt(document.getElementById('rsa-message').value);
+            const n = 3233;
+            const e = 17;
+
+            if (isNaN(mVal) || mVal >= n) {
+                document.getElementById('rsa-cipher-output').innerText = "ERR: Message must be < 3233";
+                return;
+            }
+
+            // Formula: c = m^e mod n
+            const cVal = rsaModularPower(mVal, e, n);
+            document.getElementById('rsa-cipher-output').innerText = cVal;
+        }
+
+        function runRsaDecryption() {
+            const cVal = parseInt(document.getElementById('rsa-cipher-output').innerText);
+            const n = 3233;
+            const d = 2753;
+
+            if (isNaN(cVal)) {
+                document.getElementById('rsa-decrypt-output').innerText = "ERR: Execute Encrypt First";
+                return;
+            }
+
+            // Formula: m = c^d mod n
+            const mVal = rsaModularPower(cVal, d, n);
+            document.getElementById('rsa-decrypt-output').innerText = mVal;
+        }
+
+
+        // ==================== MODULE 3: PHISHING SIMULATOR LOGIC ====================
+        const simulatedEmails = [
+            {
+                sender: 'PaypaI Accounts Team <security-alert@paypa1-support-portal.info>',
+                recipient: 'developer-one@domain.com',
+                subject: 'URGENT: Transaction Suspended - Verify Identity Immediately',
+                date: 'May 25, 2026, 09:12 AM',
+                body: `Dear user,
+
+We detected an unusual login attempt on your account from IP address 198.51.100.43 (Beijing, China). For security, we have temporarily restricted your wallet spending permissions.
+
+To reinstate access, you are required to verify your billing credentials by navigating to our verification portal within 24 hours:
+
+https://verify-paypa1-billing.com/secure-login/auth?ref=94023
+
+Failure to synchronize will result in permanent assets lockouts.
+
+Thank you,
+PaypaI Security Management Team`,
+                isPhishing: true,
+                indicators: [
+                    'Lookalike Typos: Sender displays "PaypaI" with capital "I" instead of lower case "l".',
+                    'Suspicious Domain: Registered domain ends with "paypa1-support-portal.info".',
+                    'Fear Tactics: Coerces target with automated balance lockdown if steps aren\'t met.'
+                ]
+            },
+            {
+                sender: 'GitHub Security Alerts <noreply@github.com>',
+                recipient: 'developer-one@domain.com',
+                subject: '[GitHub] Security Alert: New SSH configuration added',
+                date: 'May 24, 2026, 03:45 PM',
+                body: `Hey developer-one,
+
+The following SSH key was associated with your GitHub account:
+
+Fingerprint: SHA256:bM/N98SDF23m9vF8S76DfS87Dfg/23M9
+Added: May 24, 2026 15:44 UTC
+
+If you configured this SSH key yourself, no action is needed.
+
+If this was unexpected, audit your settings at:
+https://github.com/settings/keys
+
+Cheers,
+The GitHub Team`,
+                isPhishing: false,
+                indicators: [
+                    'Verified Domain: Originating from "@github.com".',
+                    'Transactional alert: Informational update without forced download links.'
+                ]
+            },
+            {
+                sender: 'IT Services Center <system-sso-sync@enterprise-internal.net>',
+                recipient: 'all-employees@enterprise-domain.com',
+                subject: 'ACTION REQUIRED: Active Directory Migration cutoff',
+                date: 'May 23, 2026, 11:20 AM',
+                body: `Attention Staff,
+
+Starting this Friday, server system migrations will go live. To maintain access to internal corporate databases, you must log in to synchronize active credentials:
+
+http://corporate-auth-sso.com/login/active-directory-sync
+
+Failure to verify credentials prior to cutoff will result in profile data purging.
+
+Respectfully,
+System Maintenance Department`,
+                isPhishing: true,
+                indicators: [
+                    'Rogue AD Harvest URL: "corporate-auth-sso.com" mimics standard corporate domain.',
+                    'Unsecured Transmission: Uses unencrypted "http" connection for an SSO credentials update.'
+                ]
+            },
+            {
+                sender: 'Contract Envelope Services <signatures@docusign-contracts-sign.online>',
+                recipient: 'accounting@enterprise-domain.com',
+                subject: 'Envelope Signature Request: Action Needed on Q2 Vendor Agreement.pdf',
+                date: 'May 22, 2026, 02:14 PM',
+                body: `You received a digital contract request from DocuSign.
+
+Please follow the verification access link to review, input signature, and return vendor agreement terms:
+
+https://docusign-contracts-sign.online/portal/review-document?id=773091
+
+Thank you,
+DocuSign Secure Envelope Services`,
+                isPhishing: true,
+                indicators: [
+                    'Spoofed Extension: Fake contract envelope domain "docusign-contracts-sign.online".',
+                    'Context Vague: References abstract agreement without named details.'
+                ]
+            },
+            {
+                sender: 'Slack Alerts <notification@slack.com>',
+                recipient: 'developer-one@domain.com',
+                subject: '[Slack] Notification: New Direct message from Administrator',
+                date: 'May 21, 2026, 08:30 AM',
+                body: `Hi there,
+
+You have a pending notification from your team space administrator:
+
+"Let's sync up briefly tomorrow regarding standard task status updates."
+
+Open Slack:
+https://slack.com/app_redirect?channel=team-sync
+
+Thanks,
+The Slack System`,
+                isPhishing: false,
+                indicators: [
+                    'Secure standard redirect protocol linking to verified "slack.com".',
+                    'Legitimate DKIM and SPF sender verification attributes.'
+                ]
+            }
+        ];
+
+        let currentPhishEmailIdx = 0;
+        let phishScore = 0;
+        const phishUserDecisions = [];
+
+        function renderPhishEmail() {
+            const email = simulatedEmails[currentPhishEmailIdx];
+            document.getElementById('mail-from').innerText = email.sender;
+            document.getElementById('mail-to').innerText = email.recipient;
+            document.getElementById('mail-subject').innerText = email.subject;
+            document.getElementById('mail-date').innerText = email.date;
+            document.getElementById('mail-body').innerText = email.body;
+            
+            document.getElementById('phish-inbox-title').innerText = `MAIL CLIENT SANDBOX (Item ${currentPhishEmailIdx + 1} of ${simulatedEmails.length})`;
+        }
+
+        function submitPhishDecision(userIdentifiedPhishing) {
+            const email = simulatedEmails[currentPhishEmailIdx];
+            const wasCorrect = userIdentifiedPhishing === email.isPhishing;
+            
+            if (wasCorrect) phishScore++;
+
+            phishUserDecisions.push({
+                idx: currentPhishEmailIdx,
+                userAnswerPhishing: userIdentifiedPhishing,
+                wasCorrect: wasCorrect
+            });
+
+            if (currentPhishEmailIdx < simulatedEmails.length - 1) {
+                currentPhishEmailIdx++;
+                renderPhishEmail();
+            } else {
+                displayPhishScorecard();
+            }
+        }
+
+        function displayPhishScorecard() {
+            document.getElementById('phish-active-view').classList.add('hidden');
+            document.getElementById('phish-scorecard-view').classList.remove('hidden');
+
+            document.getElementById('phish-correct-count').innerText = `${phishScore} / ${simulatedEmails.length}`;
+            document.getElementById('phish-accuracy-percent').innerText = `${Math.round((phishScore / simulatedEmails.length) * 100)}%`;
+
+            // Build diagnostic report
+            const listContainer = document.getElementById('phish-breakdown-container');
+            listContainer.innerHTML = '';
+
+            simulatedEmails.forEach((email, idx) => {
+                const decision = phishUserDecisions[idx];
+                const card = document.createElement('div');
+                card.className = "bg-slate-950/60 border border-slate-850 p-4 rounded-lg space-y-2";
+                
+                const badgeClass = decision.wasCorrect 
+                    ? "bg-emerald-950/40 text-emerald-400 border border-emerald-800/30" 
+                    : "bg-rose-950/40 text-rose-400 border border-rose-800/30";
+                
+                const badgeText = decision.wasCorrect ? "CORRECT AUDIT" : "MISSED THREAT";
+
+                let indicatorsHtml = '';
+                email.indicators.forEach(ind => {
+                    indicatorsHtml += `<p class="text-slate-400 font-mono text-[11px]">• ${ind}</p>`;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-slate-300 font-mono">Case #${idx+1}: ${email.subject.substring(0, 45)}...</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase border ${badgeClass}">
+                            ${badgeText}
+                        </span>
+                    </div>
+                    <div class="text-xs text-slate-400 font-mono space-y-1 pl-2 border-l border-slate-800">
+                        <p class="text-slate-300 font-semibold">Security Assessment Keys:</p>
+                        ${indicatorsHtml}
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function resetPhishExercise() {
+            currentPhishEmailIdx = 0;
+            phishScore = 0;
+            phishUserDecisions.length = 0;
+            
+            document.getElementById('phish-active-view').classList.remove('hidden');
+            document.getElementById('phish-scorecard-view').classList.add('hidden');
+            renderPhishEmail();
+        }
+
+        // Initialize phishing views
+        renderPhishEmail();
+
+
+        // ==================== MODULE 4: VULNERABILITY SCANNER LOGIC ====================
+        let isScanActive = false;
+
+        function executeNetworkScan() {
+            if (isScanActive) return;
+            isScanActive = true;
+
+            const targetIp = document.getElementById('scan-target').value || '127.0.0.1';
+            const profile = document.getElementById('scan-profile').value;
+            const term = document.getElementById('terminal-screen');
+            const pulse = document.getElementById('scan-pulse-dot');
+            const triggerBtn = document.getElementById('scan-trigger-btn');
+            
+            pulse.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
+            triggerBtn.disabled = true;
+            triggerBtn.innerText = "Scanning Systems...";
+            term.innerHTML = '';
+            document.getElementById('scan-report-container').classList.add('hidden');
+
+            const portConfig = [
+                { port: 21, service: 'FTP', status: 'CLOSED', vuln: null },
+                { port: 22, service: 'SSH', status: 'OPEN', banner: 'SSH-2.0-OpenSSH_8.2p1 Ubuntu', vuln: 'Outdated SSH version susceptible to remote code execution triggers (CVE-2023-38408).' },
+                { port: 23, service: 'Telnet', status: 'CLOSED', vuln: null },
+                { port: 80, service: 'HTTP', status: 'OPEN', banner: 'Apache/2.4.41 Unix', vuln: 'Apache configuration leaks detailed service build parameters in responses.' },
+                { port: 443, service: 'HTTPS', status: 'OPEN', banner: 'Nginx/1.18.0', vuln: null },
+                { port: 8080, service: 'Tomcat', status: 'OPEN', banner: 'Apache Tomcat/9.0.37', vuln: 'Path traversal validation flaw exists on Tomcat endpoints.' }
+            ];
+
+            const initSteps = [
+                `Resolving system routes for IP: ${targetIp}...`,
+                `ICMP Echo connection verification: [HOST ACTIVE]`,
+                `Executing port socket checks using three-way TCP syn metrics...`
+            ];
+
+            let logIdx = 0;
+            let progress = 0;
+
+            function runLogInterval() {
+                if (logIdx < initSteps.length) {
+                    appendTerminalLog(initSteps[logIdx]);
+                    logIdx++;
+                    progress = Math.round((logIdx / (initSteps.length + portConfig.length)) * 100);
+                    document.getElementById('scan-percent').innerText = `${progress}%`;
+                    setTimeout(runLogInterval, 500);
+                } else {
+                    const portIdx = logIdx - initSteps.length;
+                    if (portIdx < portConfig.length) {
+                        const port = portConfig[portIdx];
+                        const text = `TCP Port ${port.port} [${port.service}] -> Status: ${port.status} ${port.banner ? `(Service Banner Grab: "${port.banner}")` : ''}`;
+                        appendTerminalLog(text);
+                        logIdx++;
+                        progress = Math.round((logIdx / (initSteps.length + portConfig.length)) * 100);
+                        document.getElementById('scan-percent').innerText = `${progress}%`;
+                        setTimeout(runLogInterval, 400);
+                    } else {
+                        // Scan Finalized
+                        appendTerminalLog("Enumeration audits complete. Formatting diagnostics report...");
+                        document.getElementById('scan-percent').innerText = `100%`;
+                        pulse.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+                        triggerBtn.disabled = false;
+                        triggerBtn.innerText = "Execute Security Scan";
+                        isScanActive = false;
+                        displayScanReport(targetIp, portConfig);
+                    }
+                }
+            }
+            runLogInterval();
+        }
+
+        function appendTerminalLog(txt) {
+            const term = document.getElementById('terminal-screen');
+            const logLine = document.createElement('p');
+            logLine.className = "break-all flex items-start gap-1.5";
+            logLine.innerHTML = `<span class="text-slate-600 shrink-0">[$]</span> <span>${txt}</span>`;
+            term.appendChild(logLine);
+            term.scrollTop = term.scrollHeight;
+        }
+
+        function displayScanReport(target, ports) {
+            const container = document.getElementById('scan-report-container');
+            container.classList.remove('hidden');
+            
+            document.getElementById('report-timestamp').innerText = new Date().toUTCString();
+
+            // Port items rendering
+            const portList = document.getElementById('open-ports-report-list');
+            portList.innerHTML = '';
+            
+            ports.forEach(p => {
+                const row = document.createElement('div');
+                row.className = "py-2.5 flex items-center justify-between text-xs font-mono";
+                
+                const statusBadge = p.status === 'OPEN' 
+                    ? "bg-rose-950/40 text-rose-400 border border-rose-800/30" 
+                    : "bg-slate-900 text-slate-500 border border-slate-800";
+
+                row.innerHTML = `
+                    <span class="text-slate-100 font-bold">Port ${p.port} (${p.service})</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${statusBadge}">${p.status}</span>
+                `;
+                portList.appendChild(row);
+            });
+
+            // Vulnerability details render
+            const threatList = document.getElementById('threat-mitigation-list');
+            threatList.innerHTML = '';
+
+            const vulnerables = ports.filter(p => p.vuln);
+            vulnerables.forEach(v => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-950/60 border border-rose-900/30 p-3.5 rounded-lg space-y-1.5";
+                card.innerHTML = `
+                    <div class="flex items-center gap-1.5 text-xs text-rose-400 font-bold">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <span>Port ${v.port} Security Risk Alert</span>
+                    </div>
+                    <p class="text-xs text-slate-300 font-mono">${v.vuln}</p>
+                    <p class="text-[10px] font-mono text-slate-500">REMEDIATION: Patch binary version, configure firewall isolation matrices, or suppress verbose banner details.</p>
+                `;
+                threatList.appendChild(card);
+            });
+            
+            // Scroll to let report be visible
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
